@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>南郊势力 2026 年会 · 大屏背景</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="preconnect" href="https://gstatic.loli.net" crossorigin>
+  <link href="https://fonts.loli.net/css2?family=Noto+Sans+SC:wght@400;700;900&family=Noto+Serif+SC:wght@500;600;700&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ============ 投屏大屏背景：全屏 / 无导航 / 光标隐藏 ============ */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #060608; }
+    body {
+      font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+      color: #f2ecdf;
+      cursor: none;
+      user-select: none;
+    }
+
+    /* ---------- 背景层：看台照片轮播 + 缓慢推近 ---------- */
+    .bg { position: fixed; inset: 0; overflow: hidden; }
+    .slide {
+      position: absolute; inset: 0;
+      background-size: cover; background-position: center;
+      opacity: 0;
+      transition: opacity 3.2s ease;
+      transform: scale(1.14);
+      animation: kenburns 46s ease-in-out infinite alternate;
+      filter: saturate(0.85) brightness(0.62) contrast(1.05);
+    }
+    .slide.on { opacity: 1; }
+    @keyframes kenburns {
+      from { transform: scale(1.1) translateX(-1.2%); }
+      to   { transform: scale(1.24) translateX(1.2%); }
+    }
+    /* 红调 + 压暗 + 暗角 */
+    .veil {
+      position: fixed; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(120% 90% at 50% 42%, rgba(120, 16, 12, 0.16), rgba(6, 6, 8, 0.6) 78%),
+        radial-gradient(140% 110% at 50% 50%, transparent 40%, rgba(4, 4, 6, 0.85) 100%),
+        linear-gradient(180deg, rgba(6, 6, 8, 0.72) 0%, rgba(6, 6, 8, 0.25) 30%, rgba(6, 6, 8, 0.3) 62%, rgba(6, 6, 8, 0.82) 100%);
+    }
+
+    /* 粒子画布（金色光斑 + 闪光灯） */
+    #fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+    /* ---------- 中央内容 ---------- */
+    .stage {
+      position: fixed; inset: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      padding: 4vmin 6vmin;
+      gap: 0;
+    }
+    /* 中央呼吸光晕 */
+    .stage::before {
+      content: "";
+      position: absolute;
+      width: 96vmin; height: 52vmin;
+      background: radial-gradient(closest-side, rgba(214, 54, 43, 0.16), rgba(201, 162, 84, 0.05) 55%, transparent 75%);
+      animation: breathe 7s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes breathe {
+      0%, 100% { opacity: 0.55; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.07); }
+    }
+
+    /* 双徽标 */
+    .marks {
+      display: flex; align-items: center; gap: 4.2vmin;
+      margin-bottom: 3.4vmin;
+      opacity: 0;
+      animation: fadeDown 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.25s both;
+    }
+    .marks img { height: 11vmin; width: auto; filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.65)); }
+    .marks .sep { width: 1px; height: 8vmin; background: rgba(201, 162, 84, 0.55); }
+
+    .eyebrow {
+      font-family: "Noto Serif SC", serif;
+      font-weight: 600;
+      font-size: clamp(15px, 2.5vmin, 34px);
+      letter-spacing: 1.6vmin;
+      color: #c9a254;
+      text-indent: 1.6vmin;
+      opacity: 0;
+      animation: fadeDown 1s ease 0.55s both;
+      margin-bottom: 2.6vmin;
+    }
+
+    /* 主标语：银白金属渐变 + 逐字入场 + 光带扫过 */
+    .title {
+      position: relative;
+      overflow: hidden;
+      display: flex; justify-content: center; flex-wrap: nowrap;
+      font-family: "Noto Sans SC", sans-serif;
+      font-weight: 900;
+      font-size: clamp(34px, 9.6vmin, 150px);
+      line-height: 1.16;
+      letter-spacing: 0.9vmin;
+      padding: 0 2vmin;
+    }
+    .title .w { display: inline-block; white-space: pre; }
+    .title .c {
+      display: inline-block;
+      background: linear-gradient(178deg, #ffffff 4%, #e8ecf3 30%, #9aa4b4 48%, #f4f7fb 60%, #b7c0cf 78%, #8b95a5 100%);
+      -webkit-background-clip: text; background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0.5vmin 1.6vmin rgba(0, 0, 0, 0.75)) drop-shadow(0 1px 0 rgba(255, 255, 255, 0.18));
+      opacity: 0;
+      transform: translateY(0.9em) scale(1.25);
+      animation: charIn 0.7s cubic-bezier(0.16, 1.1, 0.3, 1) both;
+    }
+    @keyframes charIn {
+      from { opacity: 0; transform: translateY(0.9em) scale(1.25); filter: blur(6px); }
+      to   { opacity: 1; transform: none; filter: drop-shadow(0 0.5vmin 1.6vmin rgba(0, 0, 0, 0.75)) drop-shadow(0 1px 0 rgba(255, 255, 255, 0.18)); }
+    }
+    /* 扫光：斜向光带掠过标题区（screen 混合，点亮金属字） */
+    .title .beam {
+      position: absolute;
+      top: -22%; bottom: -22%; left: -30%;
+      width: 16%;
+      background: linear-gradient(100deg, transparent, rgba(255, 252, 240, 0.38) 45%, rgba(255, 255, 255, 0.5) 50%, rgba(255, 252, 240, 0.38) 55%, transparent);
+      transform: skewX(-16deg);
+      mix-blend-mode: screen;
+      pointer-events: none;
+      animation: beamSweep 8s ease-in-out 2.4s infinite;
+    }
+    @keyframes beamSweep {
+      0%   { left: -30%; opacity: 0; }
+      6%   { opacity: 1; }
+      24%  { left: 118%; opacity: 0; }
+      100% { left: 118%; opacity: 0; }
+    }
+    /* 窄屏（投屏一般用不到，兜底防溢出） */
+    @media (max-width: 1150px) {
+      .title { font-size: clamp(28px, 7.4vmin, 90px); letter-spacing: 0.6vmin; }
+    }
+
+    /* 副标语（金） */
+    .sub {
+      margin-top: 3vmin;
+      font-family: "Noto Serif SC", serif;
+      font-weight: 700;
+      font-size: clamp(18px, 4.2vmin, 58px);
+      letter-spacing: 1.5vmin;
+      text-indent: 1.5vmin;
+      color: #e9c87c;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.8), 0 0 34px rgba(201, 162, 84, 0.3);
+      opacity: 0;
+      animation: fadeUp 1s ease 1.5s both;
+    }
+
+    /* 分隔线 */
+    .rule {
+      margin-top: 3.2vmin;
+      width: min(52vmin, 60%);
+      display: flex; align-items: center; gap: 1.6vmin;
+      opacity: 0;
+      animation: fadeUp 1s ease 1.75s both;
+    }
+    .rule i { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(201, 162, 84, 0.85)); }
+    .rule i:last-child { background: linear-gradient(90deg, rgba(201, 162, 84, 0.85), transparent); }
+    .rule b { width: 1vmin; height: 1vmin; background: #c9a254; transform: rotate(45deg); }
+
+    .url {
+      margin-top: 2.8vmin;
+      font-family: "Oswald", sans-serif;
+      font-weight: 400;
+      font-size: clamp(12px, 2.2vmin, 30px);
+      letter-spacing: 0.5vmin;
+      color: rgba(242, 236, 223, 0.66);
+      opacity: 0;
+      animation: fadeUp 1s ease 2.25s both;
+    }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(2.4vmin); } to { opacity: 1; transform: none; } }
+    @keyframes fadeDown { from { opacity: 0; transform: translateY(-2.4vmin); } to { opacity: 1; transform: none; } }
+
+    /* 操作提示（几秒后自动消失） */
+    .hint {
+      position: fixed; bottom: 2.4vmin; left: 50%; transform: translateX(-50%);
+      font-family: "Oswald", "Noto Sans SC", sans-serif;
+      font-size: clamp(11px, 1.7vmin, 22px);
+      letter-spacing: 0.4vmin;
+      color: rgba(242, 236, 223, 0.5);
+      background: rgba(6, 6, 8, 0.55);
+      border: 1px solid rgba(201, 162, 84, 0.3);
+      padding: 0.8vmin 2vmin;
+      animation: hintOut 1s ease 7s both;
+      pointer-events: none;
+    }
+    @keyframes hintOut { to { opacity: 0; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .slide { animation: none; transform: scale(1.16); }
+      .title .c { animation-duration: 0.01s; }
+      .title .beam, .stage::before { animation: none; opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 背景轮播（看台照片） -->
+  <div class="bg" id="bg"></div>
+  <div class="veil" aria-hidden="true"></div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <!-- 中央内容 -->
+  <main class="stage" aria-label="南郊势力2026年会大屏背景">
+    <div class="marks">
+      <img src="images/logo/daqin.png" alt="">
+      <span class="sep" aria-hidden="true"></span>
+      <img src="images/logo/nanjiaoshili.png" alt="">
+    </div>
+    <p class="eyebrow">南郊势力 2026 年会 · 八周年</p>
+    <h1 class="title" id="title" data-text="执守八载热血，聚力南郊锋芒"><span class="beam" aria-hidden="true"></span></h1>
+    <p class="sub">大秦军团南郊势力战斗组</p>
+    <div class="rule" aria-hidden="true"><i></i><b></b><i></i></div>
+    <p class="url">WWW.NANJIAOSHILI.COM</p>
+  </main>
+
+  <p class="hint">点击画面或按 F 进入全屏 · 光标已自动隐藏</p>
+
+  <script>
+  (function () {
+    "use strict";
+    var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    /* ---------- 背景轮播 ---------- */
+    var SHOTS = ["images/stand/2.jpg", "images/stand/5.jpg", "images/stand/1.jpg", "images/stand/4.jpg"];
+    var bg = document.getElementById("bg");
+    var slides = [];
+    SHOTS.forEach(function (src, i) {
+      var d = document.createElement("div");
+      d.className = "slide";
+      d.style.backgroundImage = 'url("' + src + '")';
+      if (i % 2 === 1) d.style.animationDirection = "alternate-reverse";
+      bg.appendChild(d);
+      slides.push(d);
+      var im = new Image(); im.src = src;
+    });
+    var cur = 0;
+    slides[0].classList.add("on");
+    if (!reduce && SHOTS.length > 1) {
+      setInterval(function () {
+        var next = (cur + 1) % slides.length;
+        slides[next].classList.add("on");
+        slides[cur].classList.remove("on");
+        cur = next;
+      }, 14000);
+    }
+
+    /* ---------- 主标语：逐字拆分（beam 扫光为 CSS 光带，无需同步文案） ---------- */
+    var title = document.getElementById("title");
+    var text = title.dataset.text || "";
+    var beam = title.querySelector(".beam");
+    var step = 0;
+    for (var i = 0; i < text.length; i++) {
+      var ch = text[i];
+      if (ch === "，" || ch === " ") {
+        var w = title.querySelector(".w:last-child");
+        if (!w) { w = document.createElement("span"); w.className = "w"; title.insertBefore(w, beam); }
+        w.textContent += ch;
+        continue;
+      }
+      var s = document.createElement("span");
+      s.className = "c";
+      s.textContent = ch;
+      s.style.animationDelay = (0.75 + step * 0.085) + "s";
+      title.insertBefore(s, beam);
+      step++;
+    }
+
+    /* ---------- 金色光斑 + 上升火焰火星 + 看台闪光灯 ---------- */
+    var cv = document.getElementById("fx");
+    var ctx = cv.getContext("2d");
+    var W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    var spots = [], embers = [], flashes = [];
+    var COUNT = innerWidth < 700 ? 22 : 46;
+    var EMBER_COUNT = innerWidth < 700 ? 34 : 80;
+    var GOLDS = ["201,162,84", "233,200,124", "240,205,130", "214,120,58"];
+    var FIRE = ["214,120,58", "230,180,90", "214,54,43", "240,205,130"];
+
+    function resize() {
+      W = innerWidth; H = innerHeight;
+      cv.width = W * dpr; cv.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    function newSpot(p) {
+      p = p || {};
+      p.x = Math.random() * W;
+      p.y = H + Math.random() * H * 0.4;
+      p.vy = -(0.12 + Math.random() * 0.3);
+      p.vx = (Math.random() - 0.5) * 0.16;
+      p.r = 1.6 + Math.random() * 5.2;
+      p.blur = p.r * (1.6 + Math.random() * 1.6);
+      p.life = 0;
+      p.maxLife = 1400 + Math.random() * 900;
+      p.color = GOLDS[(Math.random() * GOLDS.length) | 0];
+      p.ph = Math.random() * Math.PI * 2;
+      return p;
+    }
+    function newEmber(p) {
+      p = p || {};
+      p.x = Math.random() * W;
+      p.y = H + 8 + Math.random() * 90;
+      p.vy = -(0.5 + Math.random() * 1.1);
+      p.vx = (Math.random() - 0.5) * 0.4;
+      p.size = 0.9 + Math.random() * 2.1;
+      p.life = 0;
+      p.maxLife = 520 + Math.random() * 360;
+      p.color = FIRE[(Math.random() * FIRE.length) | 0];
+      p.ph = Math.random() * Math.PI * 2;
+      return p;
+    }
+    function tick() {
+      ctx.clearRect(0, 0, W, H);
+      /* 光斑（慢速漂浮） */
+      for (var i = 0; i < spots.length; i++) {
+        var p = spots[i];
+        p.life++;
+        p.x += p.vx + Math.sin((p.life + p.ph * 200) * 0.008) * 0.1;
+        p.y += p.vy;
+        var fade = 1 - p.life / p.maxLife;
+        if (fade <= 0 || p.y < -30) { spots[i] = newSpot(); continue; }
+        var a = Math.max(0, fade) * (0.32 + 0.3 * Math.abs(Math.sin(p.life * 0.013 + p.ph)));
+        var g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.blur);
+        g.addColorStop(0, "rgba(" + p.color + "," + (a * 0.9).toFixed(3) + ")");
+        g.addColorStop(0.55, "rgba(" + p.color + "," + (a * 0.28).toFixed(3) + ")");
+        g.addColorStop(1, "rgba(" + p.color + ",0)");
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.blur, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      /* 火焰火星（快速上升，摇曳明灭，带辉光） */
+      for (var e = 0; e < embers.length; e++) {
+        var m = embers[e];
+        m.life++;
+        m.x += m.vx + Math.sin((m.life + m.ph * 100) * 0.02) * 0.18;
+        m.y += m.vy;
+        var fd = 1 - m.life / m.maxLife;
+        if (!(fd > 0) || m.y < -14) { embers[e] = newEmber(); continue; }
+        var al = Math.max(0, fd) * (0.5 + 0.5 * Math.abs(Math.sin(m.life * 0.06 + m.ph)));
+        ctx.beginPath();
+        ctx.arc(m.x, m.y, m.size, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(" + m.color + "," + al.toFixed(3) + ")";
+        ctx.shadowColor = "rgba(" + m.color + ",0.85)";
+        ctx.shadowBlur = 7;
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+      /* 闪光灯（下半屏随机，短促白闪） */
+      if (!reduce && Math.random() < 0.05 && flashes.length < 5) {
+        flashes.push({
+          x: W * (0.06 + Math.random() * 0.88),
+          y: H * (0.52 + Math.random() * 0.4),
+          r: 1 + Math.random() * 2.2,
+          life: 0, maxLife: 9 + Math.random() * 7
+        });
+      }
+      for (var f = flashes.length - 1; f >= 0; f--) {
+        var fl = flashes[f];
+        fl.life++;
+        if (fl.life > fl.maxLife) { flashes.splice(f, 1); continue; }
+        var fa = (1 - fl.life / fl.maxLife) * 0.85;
+        var fg = ctx.createRadialGradient(fl.x, fl.y, 0, fl.x, fl.y, fl.r * 6);
+        fg.addColorStop(0, "rgba(255,255,255," + fa.toFixed(3) + ")");
+        fg.addColorStop(1, "rgba(255,255,255,0)");
+        ctx.fillStyle = fg;
+        ctx.beginPath();
+        ctx.arc(fl.x, fl.y, fl.r * 6, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      requestAnimationFrame(tick);
+    }
+    resize();
+    window.addEventListener("resize", function () {
+      resize();
+      spots.forEach(function (p) { p.maxLife = Math.min(p.maxLife, 600); });
+      embers.forEach(function (m) { m.maxLife = Math.min(m.maxLife, 400); });
+    });
+    for (var i0 = 0; i0 < COUNT; i0++) {
+      var s0 = newSpot();
+      s0.y = Math.random() * H;
+      spots.push(s0);
+    }
+    for (var i1 = 0; i1 < EMBER_COUNT; i1++) {
+      var m0 = newEmber();
+      m0.y = Math.random() * H;
+      embers.push(m0);
+    }
+    if (!reduce) requestAnimationFrame(tick);
+
+    /* ---------- 全屏与光标 ---------- */
+    function goFull() {
+      if (!document.fullscreenElement) {
+        (document.documentElement.requestFullscreen || function () {}).call(document.documentElement).catch(function () {});
+      }
+    }
+    document.addEventListener("click", goFull);
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "f" || e.key === "F") {
+        if (!document.fullscreenElement) goFull();
+        else document.exitFullscreen();
+      }
+    });
+    /* 光标闲置自动隐藏（交互后临时显示） */
+    var curTimer = null;
+    function showCursor() {
+      document.body.style.cursor = "default";
+      clearTimeout(curTimer);
+      curTimer = setTimeout(function () { document.body.style.cursor = "none"; }, 2200);
+    }
+    document.addEventListener("mousemove", showCursor);
+    document.addEventListener("mousedown", showCursor);
+    showCursor();
+
+    /* 调试探针 */
+    window.__SCREEN = { frames: function () { return spots.length; } };
+  })();
+  </script>
+</body>
+</html>
