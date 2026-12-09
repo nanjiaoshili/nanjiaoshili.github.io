@@ -1880,6 +1880,14 @@ body.nav-open .nav-toggle span:nth-child(3) { top: 22px; transform: rotate(-45de
   color: rgba(201, 162, 84, 0.45);
 }
 .creed-item .core--long { font-size: clamp(18px, 1.7vw, 22px); letter-spacing: 0; }
+.creed-item .core--statement {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(17px, 1.55vw, 21px);
+  line-height: 1.9;
+  letter-spacing: 0.5px;
+  color: #f0d9a7;
+}
 .creed-item .desc {
   position: relative;
   z-index: 1;
