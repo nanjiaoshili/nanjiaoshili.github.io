@@ -142,11 +142,11 @@
     ctx.font = '600 40px "Noto Serif SC", serif';
     setLS(ctx, 6);
     ctx.fillStyle = COLORS.gold;
-    ctx.fillText("执守八载热血，聚力南郊锋芒", cx, 612);
+    ctx.fillText("八年看台，今晚同席", cx, 612);
     ctx.font = '500 30px "Noto Serif SC", serif';
     setLS(ctx, 5);
     ctx.fillStyle = "rgba(242,236,223,0.88)";
-    ctx.fillText("八载同心守看台，一腔热血赴大秦", cx, 672);
+    ctx.fillText("2018.12.12 — 2026.12.12 · 还是这群人", cx, 672);
     setLS(ctx, 0);
 
     /* 信息两行（会费与报名方式见年会页面/群内） */

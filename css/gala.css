@@ -272,16 +272,18 @@ button, input, select, textarea { font: inherit; color: inherit; }
   font-size: clamp(16px, 2vw, 21px);
   letter-spacing: clamp(3px, 0.5vw, 6px);
   text-indent: clamp(3px, 0.5vw, 6px);
-  color: rgba(242, 236, 223, 0.82);
+  color: rgba(242, 236, 223, 0.9);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.75);
   opacity: 0;
   animation: fadeUp 0.8s var(--ease-out) 0.46s both;
 }
 .party-meta {
   margin-top: 24px;
-  font-size: clamp(13.5px, 1.6vw, 16.5px);
+  font-size: clamp(14.5px, 1.7vw, 17px);
   letter-spacing: 2.5px;
   text-indent: 2.5px;
-  color: var(--ash);
+  color: rgba(242, 236, 223, 0.8);
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.85);
   opacity: 0;
   animation: fadeUp 0.8s var(--ease-out) 0.58s both;
 }

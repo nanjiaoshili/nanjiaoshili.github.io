@@ -275,10 +275,11 @@ body.nav-open .nav-toggle span:nth-child(3) { top: 22px; transform: rotate(-45de
   transform: translateY(-50%);
   writing-mode: vertical-rl;
   font-family: var(--font-display);
-  font-size: 17px;
-  letter-spacing: 14px;
-  color: var(--ash);
-  opacity: 0.55;
+  font-size: 19px;
+  letter-spacing: 15px;
+  color: rgba(242, 236, 223, 0.82);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.85);
+  opacity: 0.92;
   pointer-events: none;
 }
 .hero-flag--l { left: 34px; }
@@ -346,7 +347,7 @@ body.nav-open .nav-toggle span:nth-child(3) { top: 22px; transform: rotate(-45de
   animation: charRise 0.85s var(--ease-out) both;
   animation-delay: calc(0.18s + var(--i) * 0.09s);
 }
-.hero-title .c.red { color: var(--red); }
+.hero-title .c.red { color: var(--red); text-shadow: 0 2px 3px rgba(0, 0, 0, 0.55), 0 10px 46px rgba(0, 0, 0, 0.8); }
 
 .hero-sub {
   margin-top: 26px;
@@ -2141,6 +2142,7 @@ body.nav-open .nav-toggle span:nth-child(3) { top: 22px; transform: rotate(-45de
   font-size: clamp(44px, 7.2vw, 92px);
   letter-spacing: 3px;
   line-height: 1.12;
+  text-shadow: 0 6px 34px rgba(0, 0, 0, 0.55);
 }
 .page-hero h1 em { font-style: normal; color: var(--red); }
 .page-hero .container { position: relative; z-index: 2; }
@@ -2157,7 +2159,7 @@ body.nav-open .nav-toggle span:nth-child(3) { top: 22px; transform: rotate(-45de
     background: linear-gradient(0deg, rgba(10, 10, 12, 0.96) 24%, rgba(10, 10, 12, 0.74) 100%);
   }
 }
-.page-hero .lead { margin-top: 20px; color: var(--ash); max-width: 640px; font-size: 16.5px; }
+.page-hero .lead { margin-top: 20px; color: var(--ash); max-width: 640px; font-size: 16.5px; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.8); }
 
 /* 球队页页头：合影背景整体调亮、区块加高（仅球队页） */
 body[data-page="team"] .page-hero {
@@ -2260,6 +2262,7 @@ body[data-page="team"] .page-hero .hero-photo::after {
   .form-row { grid-template-columns: 1fr; }
   .hero { padding-top: 120px; }
   .hero-slogan { font-size: clamp(17px, 5vw, 22px); letter-spacing: 3px; }
+  .hero-sub .divider { display: none; }
   .brand-marks img { height: 32px; }
   .footer-script { height: 32px; }
   .hero-actions .btn { width: 100%; justify-content: center; }

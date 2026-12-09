@@ -56,6 +56,18 @@
       { threshold: 0.12, rootMargin: "0px 0px -6% 0px" }
     );
     revealEls.forEach(function (el) { io.observe(el); });
+
+    /* 兜底：首屏已进入视口的区块，不因观察器延迟而长时间空白 */
+    setTimeout(function () {
+      revealEls.forEach(function (el) {
+        if (el.classList.contains("in")) return;
+        var r = el.getBoundingClientRect();
+        if (r.bottom > 0 && r.top < window.innerHeight * 0.94) {
+          el.classList.add("in");
+          io.unobserve(el);
+        }
+      });
+    }, 900);
   }
 
   /* ---------- 数字滚动 ---------- */
@@ -163,12 +175,21 @@
     var bgList = null;
     try { bgList = JSON.parse(heroPhoto.dataset.cycle); } catch (e) { bgList = null; }
     if (bgList && bgList.length && layers.length >= 2) {
-      bgList.forEach(function (src) { var im = new Image(); im.src = src; });
       var bgIdx = 0;
       var activeLayer = 0;
+      function preloadBg(i) {
+        if (i < 0 || i >= bgList.length) return;
+        var im = new Image();
+        im.decoding = "async";
+        im.src = bgList[i];
+      }
       layers[0].style.backgroundImage = 'url("' + bgList[0] + '")';
       layers[0].classList.add("active");
       if (!reduceMotion) {
+        /* 首图先出，下一张稍后预加载；不要首屏一次拉 6 张看台大图 */
+        setTimeout(function () {
+          if (bgList.length > 1) preloadBg(1);
+        }, 2200);
         setInterval(function () {
           bgIdx = (bgIdx + 1) % bgList.length;
           var next = layers[(activeLayer + 1) % layers.length];
@@ -176,6 +197,7 @@
           next.classList.add("active");
           layers[activeLayer].classList.remove("active");
           activeLayer = (activeLayer + 1) % layers.length;
+          preloadBg((bgIdx + 1) % bgList.length);
         }, 6000);
       }
     }

@@ -89,7 +89,7 @@
     card.className = "album-card";
     card.setAttribute("aria-label", "打开相册：" + a.title);
     card.innerHTML =
-      '<span class="album-cover"><img src="' + src(a, a.cover || 1, "full") + '" alt="' +
+      '<span class="album-cover"><img src="' + src(a, a.cover || 1, "thumb") + '" alt="' +
       (a.title + " " + a.date + (a.venue ? " " + a.venue : "") + " 比赛相册封面，南郊势力看台现场照片") + '" loading="lazy"></span>' +
       '<span class="album-info"><span><b>' + a.title + "</b><small>" + a.date +
       (a.venue ? " · " + a.venue : "") + (a.score ? " · " + a.score : "") + "</small></span>" +
