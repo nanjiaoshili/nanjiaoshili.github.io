@@ -443,7 +443,7 @@ body.nav-open .nav-toggle span:nth-child(3) { top: 22px; transform: rotate(-45de
 .ticker-track {
   display: flex;
   width: max-content;
-  animation: tickerSlide 26s linear infinite;
+  animation: tickerSlide 58s linear infinite;
   padding-block: 13px;
 }
 .ticker:hover .ticker-track { animation-play-state: paused; }
@@ -905,7 +905,7 @@ body.nav-open .nav-toggle span:nth-child(3) { top: 22px; transform: rotate(-45de
   display: block;
   margin-bottom: 14px;
 }
-.squad h3 { font-family: var(--font-display); font-weight: 400; font-size: 21px; letter-spacing: 2px; }
+.squad h3 { font-family: var(--font-display); font-weight: 400; font-size: 21px; letter-spacing: 2px; text-wrap: balance; }
 .squad .en {
   font-family: var(--font-util);
   font-size: 10.5px;

@@ -281,13 +281,15 @@
         var card = document.createElement("figure");
         card.className = "player-card";
         card.dataset.pos = p.pos || "";
-        var img = document.createElement("img");
-        img.src = p.img;
-        img.alt = (p.name || "球员") + " " + p.num + " 号 " + (p.pos || "") + " 西安南郊势力足球俱乐部球员照片";
-        img.loading = "lazy";
-        img.onerror = function () { img.remove(); };
-        img.onload = function () { card.classList.add("has-photo"); };
-        card.appendChild(img);
+        if (p.img) {
+          var img = document.createElement("img");
+          img.src = p.img;
+          img.alt = (p.name || "球员") + " " + p.num + " 号 " + (p.pos || "") + " 大秦军团南郊势力足球俱乐部球员照片";
+          img.loading = "lazy";
+          img.onerror = function () { img.remove(); };
+          img.onload = function () { card.classList.add("has-photo"); };
+          card.appendChild(img);
+        }
         var ph = document.createElement("div");
         ph.className = "ph";
         ph.innerHTML = "<b>" + String(p.num).padStart(2, "0") + "</b><span>" + (p.pos || "") + "</span>";
@@ -352,7 +354,7 @@
         photo.className = "staff-photo";
         var img = document.createElement("img");
         img.src = s.img;
-        img.alt = (s.name || s.role) + " " + s.role + " 西安南郊势力足球俱乐部管理团队照片";
+        img.alt = (s.name || s.role) + " " + s.role + " 大秦军团南郊势力足球俱乐部管理团队照片";
         img.loading = "lazy";
         img.onerror = function () { img.remove(); };
         img.onload = function () { card.classList.add("has-photo"); };
@@ -427,6 +429,27 @@
         leaderWall.appendChild(card);
       });
     } catch (e) { /* 数据格式错误时静默 */ }
+  }
+
+  /* ---------- 战歌播放列表（gallery.html） ---------- */
+  var anthemVideo = document.getElementById("anthem-video");
+  var anthemList = document.getElementById("anthem-list");
+  if (anthemVideo && anthemList) {
+    var anthemCaption = document.getElementById("anthem-caption");
+    anthemList.addEventListener("click", function (e) {
+      var btn = e.target.closest(".anthem-item");
+      if (!btn || btn.classList.contains("is-active")) return;
+      anthemList.querySelectorAll(".anthem-item").forEach(function (b) {
+        b.classList.remove("is-active");
+        b.setAttribute("aria-pressed", "false");
+      });
+      btn.classList.add("is-active");
+      btn.setAttribute("aria-pressed", "true");
+      anthemVideo.src = btn.dataset.src;
+      if (anthemCaption) anthemCaption.textContent = btn.dataset.title;
+      var playing = anthemVideo.play();
+      if (playing && playing.catch) playing.catch(function () {});
+    });
   }
 
   /* ---------- 页脚年份 ---------- */

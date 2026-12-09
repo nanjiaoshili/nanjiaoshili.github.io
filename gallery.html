@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://gstatic.loli.net" crossorigin>
   <link href="https://fonts.loli.net/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;500;600;700&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css?v=35">
-  <link rel="stylesheet" href="css/album.css?v=8">
+  <link rel="stylesheet" href="css/album.css?v=10">
 </head>
 <body data-page="gallery">
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -105,12 +105,40 @@
         <div class="section-head section-head--center reveal">
           <p class="eyebrow">Anthem · 战歌</p>
           <h2>开唱之前，<em>先学会吼</em></h2>
-          <p class="lead">南郊势力战歌，现场版——戴上耳机，音量拉满，这就是我们看台的声音。</p>
+          <p class="lead">南郊势力战歌现场版，加上大秦军团七首战歌的教唱视频——戴上耳机，音量拉满，把词和动作都记熟，下一场看台一起吼。</p>
         </div>
-        <figure class="anthem reveal">
-          <video controls preload="metadata" src="images/music/satu_jakarta satu.mp4">你的浏览器不支持视频播放，请更新浏览器后重试。</video>
-          <figcaption>南郊势力 · 战歌现场版</figcaption>
-        </figure>
+        <div class="anthem-player reveal">
+          <figure class="anthem">
+            <video id="anthem-video" controls preload="metadata" playsinline src="images/music/satu_jakarta satu.mp4">你的浏览器不支持视频播放，请更新浏览器后重试。</video>
+            <figcaption id="anthem-caption">南郊势力 · 战歌现场版</figcaption>
+          </figure>
+          <div class="anthem-list" id="anthem-list" role="group" aria-label="战歌曲目">
+            <button type="button" class="anthem-item is-active" data-src="images/music/satu_jakarta satu.mp4" data-title="南郊势力 · 战歌现场版" aria-pressed="true">
+              <span class="ai-no">00</span><span class="ai-name">南郊势力战歌<small>现场版</small></span>
+            </button>
+            <button type="button" class="anthem-item" data-src="images/music/0.mp4" data-title="大秦军团战歌 · 满腔热血" aria-pressed="false">
+              <span class="ai-no">01</span><span class="ai-name">满腔热血<small>教唱版</small></span>
+            </button>
+            <button type="button" class="anthem-item" data-src="images/music/1.mp4" data-title="大秦军团战歌 · 勇敢面对" aria-pressed="false">
+              <span class="ai-no">02</span><span class="ai-name">勇敢面对<small>教唱版</small></span>
+            </button>
+            <button type="button" class="anthem-item" data-src="images/music/2.mp4" data-title="大秦军团战歌 · 顶峰相见" aria-pressed="false">
+              <span class="ai-no">03</span><span class="ai-name">顶峰相见<small>教唱版</small></span>
+            </button>
+            <button type="button" class="anthem-item" data-src="images/music/3.mp4" data-title="大秦军团战歌 · 我们的阵地" aria-pressed="false">
+              <span class="ai-no">04</span><span class="ai-name">我们的阵地<small>教唱版</small></span>
+            </button>
+            <button type="button" class="anthem-item" data-src="images/music/4.mp4" data-title="大秦军团战歌 · 锐不可当" aria-pressed="false">
+              <span class="ai-no">05</span><span class="ai-name">锐不可当<small>教唱版</small></span>
+            </button>
+            <button type="button" class="anthem-item" data-src="images/music/5.mp4" data-title="大秦军团战歌 · 赳赳老秦" aria-pressed="false">
+              <span class="ai-no">06</span><span class="ai-name">赳赳老秦<small>教唱版</small></span>
+            </button>
+            <button type="button" class="anthem-item" data-src="images/music/6.mp4" data-title="大秦军团战歌 · 至诚" aria-pressed="false">
+              <span class="ai-no">07</span><span class="ai-name">至诚<small>教唱版</small></span>
+            </button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -188,7 +216,7 @@
               </div>
             </div>
           </div>
-          <p class="social-addr">主场 · 西安国际足球中心 南看台 B203</p>
+          <p class="social-addr">西安国际足球中心 南看台</p>
         </div>
       </div>
       <div class="footer-bottom">
@@ -201,6 +229,6 @@
 
   <div class="toast" role="status" aria-live="polite"></div>
   <script src="js/albums.js?v=14"></script>
-  <script src="js/main.js?v=34"></script>
+  <script src="js/main.js?v=35"></script>
 </body>
 </html>

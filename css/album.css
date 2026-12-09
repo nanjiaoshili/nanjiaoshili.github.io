@@ -226,3 +226,50 @@
   .am-nav { width: 42px; height: 42px; font-size: 22px; }
   .am-thumbs img { width: 64px; height: 44px; }
 }
+
+/* ---------- 战歌播放列表 ---------- */
+.anthem-player { max-width: 900px; margin-inline: auto; }
+.anthem-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 20px;
+}
+.anthem-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--ash);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.25s, background 0.25s, color 0.25s;
+}
+.anthem-item:hover { border-color: var(--gold); color: var(--paper); }
+.anthem-item.is-active {
+  border-color: var(--red);
+  background: rgba(193, 18, 31, 0.14);
+  color: var(--paper);
+}
+.ai-no {
+  font-family: var(--font-util);
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--gold);
+}
+.ai-name { font-size: 14px; line-height: 1.25; }
+.ai-name small {
+  display: block;
+  margin-top: 2px;
+  font-size: 10.5px;
+  letter-spacing: 1px;
+  color: var(--ash);
+}
+@media (max-width: 640px) {
+  .anthem-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .anthem-item { padding: 8px 11px; }
+  .ai-name { font-size: 13px; }
+}
