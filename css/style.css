@@ -470,20 +470,21 @@ body.nav-open .nav-toggle span:nth-child(3) { top: 22px; transform: rotate(-45de
 
 .section-head { max-width: 720px; margin-bottom: clamp(28px, 4vw, 46px); }
 .section-head .eyebrow {
-  font-family: var(--font-util);
-  font-size: 13px;
-  letter-spacing: 5px;
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2.7vw, 34px);
+  font-weight: 500;
+  letter-spacing: 2px;
   color: var(--gold);
-  text-transform: uppercase;
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 16px;
+  gap: 14px;
+  margin-bottom: 12px;
 }
 .section-head .eyebrow::before {
   content: "";
-  width: 34px; height: 2px;
+  width: 44px; height: 2px;
   background: var(--red);
+  flex-shrink: 0;
 }
 .section-head h2 {
   font-family: var(--font-display);
@@ -493,15 +494,22 @@ body.nav-open .nav-toggle span:nth-child(3) { top: 22px; transform: rotate(-45de
   letter-spacing: 2px;
 }
 .section-head h2 em { font-style: normal; color: var(--red); }
-.section-head .lead { margin-top: 18px; color: var(--ash); font-size: 16.5px; }
+.section-head .lead { margin-top: 14px; color: var(--ash); font-size: 16.5px; }
 
 .section-head--center { margin-inline: auto; text-align: center; }
 .section-head--center .eyebrow { justify-content: center; }
 .section-head--center .eyebrow::before { display: none; }
 .section-head--center .eyebrow::after {
   content: "";
-  width: 34px; height: 2px;
+  width: 44px; height: 2px;
   background: var(--red);
+  flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+  .section-head .eyebrow { font-size: 20px; letter-spacing: 1px; gap: 10px; }
+  .section-head .eyebrow::before,
+  .section-head--center .eyebrow::after { width: 28px; }
 }
 
 /* ---------- 职能卡片 ---------- */
