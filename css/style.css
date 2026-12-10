@@ -1085,6 +1085,7 @@ body.nav-open .nav-toggle span:nth-child(3) { top: 22px; transform: rotate(-45de
 .emblem-item:hover { border-color: var(--gold); }
 .emblem-item img { width: 100%; height: auto; display: block; }
 .emblem-item--crest { max-width: 200px; }
+.emblem-item--flag { max-width: 420px; }
 .emblem-caption {
   font-family: var(--font-util);
   font-size: 10.5px;
