@@ -1930,6 +1930,50 @@ body.nav-open .nav-toggle span:nth-child(3) { top: 22px; transform: rotate(-45de
   .creed-item .wm { font-size: 104px; }
 }
 
+/* ---------- 荣誉奖牌 ---------- */
+.award-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.award-card {
+  margin: 0;
+  padding: 12px;
+  background: var(--ink-3);
+  border: 1px solid var(--line);
+  transition: transform 0.3s var(--ease-out), border-color 0.3s;
+}
+.award-card:hover { transform: translateY(-4px); border-color: var(--gold); }
+.award-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--ink);
+}
+.award-card figcaption { padding: 14px 6px 4px; }
+.award-card figcaption b {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 20px;
+  letter-spacing: 1px;
+  color: var(--paper);
+}
+.award-card figcaption span {
+  display: block;
+  margin-top: 5px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--ash);
+}
+@media (max-width: 900px) {
+  .award-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .award-grid { grid-template-columns: 1fr; }
+}
+
 /* ---------- 现任班子（组长 / 副组长 / 各条线负责人） ---------- */
 .leader-wall {
   display: grid;
